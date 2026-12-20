@@ -10,8 +10,8 @@ const Funds = () => {
         <Link className="btn btn-blue">Withdraw</Link>
       </div>
 
-      <div className="row">
-        <div className="col">
+      <div className="row funds-row">
+        <div className="col funds-col">
           <span>
             <p>Equity</p>
           </span>
@@ -74,10 +74,22 @@ const Funds = () => {
           </div>
         </div>
 
-        <div className="col">
+        <div className="col funds-col">
           <div className="commodity">
             <p>You don't have a commodity account</p>
-            <Link className="btn btn-blue">Open Account</Link>
+            <Link
+              className="btn btn-blue"
+              style={{
+                whiteSpace: "nowrap",
+                padding: "10px 24px",
+                minWidth: "140px",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              Open Account
+            </Link>
           </div>
         </div>
       </div>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 360" fill="none">
+  <rect width="540" height="360" rx="16" fill="#0F172A"/>
+  <rect x="24" y="24" width="492" height="312" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">OpenAPI 3.0 · Multi-Tenant RBAC · Audit Log</text>
+  <text x="44" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#94A3B8">Strict x-business-id isolation, JWT refresh rotation, and immutable logs</text>
+
+  <rect x="44" y="96" width="452" height="114" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="60" y="120" font-family="Consolas, monospace" font-size="10.5" fill="#60A5FA">POST /api/invoices/:id/payments</text>
+  <text x="60" y="140" font-family="Consolas, monospace" font-size="10" fill="#94A3B8">Headers: Authorization: Bearer &lt;JWT&gt; | x-business-id</text>
+  <text x="60" y="158" font-family="Consolas, monospace" font-size="10" fill="#94A3B8">Headers: Idempotency-Key: pay-inv-208-01</text>
+  <text x="60" y="178" font-family="Consolas, monospace" font-size="10" fill="#34D399">201 Created · Atomic MongoDB Session · SSE Event Emitted</text>
+
+  <rect x="44" y="226" width="142" height="86" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="58" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#60A5FA">RBAC ROLES</text>
+  <text x="58" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#CBD5E1">OWNER · ADMIN</text>
+  <text x="58" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#CBD5E1">MEMBER · VIEWER</text>
+
+  <rect x="198" y="226" width="142" height="86" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="212" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#34D399">SWAGGER DOCS</text>
+  <text x="212" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#CBD5E1">Interactive schema</text>
+  <text x="212" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#CBD5E1">at /api/docs</text>
+
+  <rect x="352" y="226" width="144" height="86" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="366" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#FBBF24">WEBHOOK HMAC</text>
+  <text x="366" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#CBD5E1">SHA-256 verified</text>
+  <text x="366" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#CBD5E1">Razorpay &amp; Setu AA</text>
+</svg>

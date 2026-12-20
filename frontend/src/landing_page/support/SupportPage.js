@@ -1,17 +1,17 @@
-import React from 'react';
+import React, { useState } from "react";
 
-import Hero from './Hero' ;
-import CreateTickets from './CreateTickets' ;
+import Hero from "./Hero";
+import CreateTickets from "./CreateTickets";
 
-import Navbar from '../Navbar';
-import Footer from '../Footer';
+function SupportPage() {
+  const [searchQuery, setSearchQuery] = useState("");
 
-function SupportPage(){
-    return (
-        <>
-           <Hero/>
-           <CreateTickets/>
-        </>
-    );
+  return (
+    <>
+      <Hero searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+      <CreateTickets searchQuery={searchQuery} />
+    </>
+  );
 }
+
 export default SupportPage;

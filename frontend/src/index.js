@@ -8,6 +8,9 @@ import AboutPage from "./landing_page/about/AboutPage";
 import ProductPage from "./landing_page/products/ProductPage";
 import PricingPage from "./landing_page/pricing/PricingPage";
 import SupportPage from "./landing_page/support/SupportPage";
+import SecurityPage from "./landing_page/legal/SecurityPage";
+import PrivacyPage from "./landing_page/legal/PrivacyPage";
+import TermsPage from "./landing_page/legal/TermsPage";
 
 import NotFound from "./landing_page/NotFound";
 import Navbar from "./landing_page/Navbar";
@@ -25,6 +28,9 @@ root.render(
       <Route path="/product" element={<ProductPage/>}/>
       <Route path="/pricing" element={<PricingPage/>}/>
       <Route path="/support" element={<SupportPage/>}/>
+      <Route path="/security" element={<SecurityPage/>}/>
+      <Route path="/privacy" element={<PrivacyPage/>}/>
+      <Route path="/terms" element={<TermsPage/>}/>
       <Route path="*" element={<NotFound/>}/>
     </Routes>
     <Footer/>

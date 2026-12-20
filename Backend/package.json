@@ -4,21 +4,32 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "seed:demo": "node scripts/seedDemoData.js",
+    "test": "node --test tests/native_foundation.test.js tests/foundation.test.js tests/db_resilience.test.js tests/financial_models.test.js tests/financial_services.test.js tests/customer_supplier_api.test.js tests/invoice_api.test.js tests/security_audit.test.js tests/stage2_ledger_api.test.js tests/stage4_automation_api.test.js tests/stage5_forecast_api.test.js tests/stage6_reports_cache_sse.test.js tests/stage7_e2e_and_perf.test.js tests/open_banking_aa_api.test.js tests/payment_link_and_ifsc_api.test.js"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "body-parser": "^2.3.0",
-    "chart.js": "^4.5.1",
+    "bullmq": "^6.7.13",
     "cors": "^2.8.6",
+    "csv-parse": "^7.0.3",
     "dotenv": "^17.4.2",
+    "exceljs": "^4.4.0",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "ioredis": "^6.1.1",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.7.3",
-    "passport": "^0.7.0",
-    "passport-local-mongoose": "^9.1.0",
-    "react-chartjs-2": "^5.3.1"
+    "multer": "^2.5.0",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^10.6.4",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4",
+    "swagger-ui-express": "^5.0.1",
+    "yamljs": "^0.3.0",
+    "zod": "^4.6.7"
   }
 }

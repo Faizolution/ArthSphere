@@ -1,21 +1,23 @@
 import React, { useState, useEffect } from "react";
-import axios, { all } from "axios";
+import apiClient from "../api/apiClient";
 import { VerticalGraph } from "./VerticalGraph";
-
-// import { holdings } from "../data/data";
 
 const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // axios.get("http://localhost:3002/allHoldings").then((res) => {
-
-       axios.get(
-  "https://arthsphere-backend-33ul.onrender.com/allHoldings"
-).then((res) => {
-      // console.log(res.data);
-      setAllHoldings(res.data);
-    });
+    apiClient
+      .get("/allHoldings")
+      .then((res) => {
+        setAllHoldings(Array.isArray(res.data) ? res.data : []);
+      })
+      .catch((err) => {
+        console.error("Failed to load holdings:", err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }, []);
 
   // const labels = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
@@ -89,20 +91,20 @@ const Holdings = () => {
         </table>
       </div>
 
-      <div className="row">
-        <div className="col">
+      <div className="row holdings-row">
+        <div className="col holdings-col">
           <h5>
             29,875.<span>55</span>{" "}
           </h5>
           <p>Total investment</p>
         </div>
-        <div className="col">
+        <div className="col holdings-col">
           <h5>
             31,428.<span>95</span>{" "}
           </h5>
           <p>Current value</p>
         </div>
-        <div className="col">
+        <div className="col holdings-col">
           <h5>1,553.40 (+5.20%)</h5>
           <p>P&L</p>
         </div>

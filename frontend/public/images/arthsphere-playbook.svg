@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" fill="none">
+  <rect width="520" height="360" rx="16" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="472" height="312" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="48" y="60" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Working Capital Playbook Metrics</text>
+  <text x="48" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#64748B">Monitor DSO, ITC offset, and safety-floor headroom in one place</text>
+
+  <!-- Bar 1 -->
+  <rect x="48" y="102" width="424" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="64" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Days Sales Outstanding (DSO)</text>
+  <text x="382" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#2563EB">19 Days</text>
+  <rect x="64" y="136" width="388" height="10" rx="5" fill="#E2E8F0"/>
+  <rect x="64" y="136" width="265" height="10" rx="5" fill="#2563EB"/>
+
+  <!-- Bar 2 -->
+  <rect x="48" y="174" width="424" height="58" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="64" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Input Tax Credit (ITC) Offset</text>
+  <text x="382" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#059669">68% Covered</text>
+  <rect x="64" y="208" width="388" height="10" rx="5" fill="#E2E8F0"/>
+  <rect x="64" y="208" width="290" height="10" rx="5" fill="#10B981"/>
+
+  <!-- Bar 3 -->
+  <rect x="48" y="246" width="424" height="64" rx="8" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="64" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1E3A8A">Minimum Cash Buffer Status</text>
+  <text x="355" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#059669">HEALTHY (+42%)</text>
+  <text x="64" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">Automated alerts trigger before projected 13-week balances breach threshold.</text>
+</svg>

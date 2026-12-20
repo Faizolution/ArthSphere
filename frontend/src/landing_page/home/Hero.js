@@ -1,111 +1,91 @@
-// import React from 'react';
-
-// function  Hero(){
-//     return (
-//         <div className='container p-5 mb-5'>
-//             <div className='row text-center'>
-//                 <img
-//           src="images/homeHero.png"
-//           alt="Zerodha Hero Section"
-//           className= 'mb-5'
-//         />
-//         <h1 className='mt-5 text-muted'>Trade Smarter.
-// <br></br>Build Wealth Faster.
-// <br/>
-// Your personal stock trading and portfolio
-// <br/>management platform powered by real-time analytics.</h1>
-//         <p>Online platform to invest in stocks, derivatives, mutual funds, ETFs, bonds, and more. </p>
-        
-//         <button className='p-2 btn btn-primary fs-5' style={{width:"20%", margin:"0 auto"}}>Signup</button>
-
-//             </div>
-//         </div>
-//     ); 
-// }
-// export default Hero;
-
-
 import React from "react";
-import { Link } from "react-router-dom";
+import HeroFinancialSandbox from "./HeroFinancialSandbox";
 
 function Hero() {
+  const dashboardUrl =
+    process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3001";
+
   return (
-    <div className="container py-5">
+    <section className="as-hero-backdrop border-bottom">
+      <div className="as-hero-grid" aria-hidden="true" />
+      <div className="container py-5 position-relative" style={{ zIndex: 1 }}>
+        <div className="row align-items-center g-4 g-lg-5 py-lg-3">
+          {/* Left Value Proposition */}
+          <div className="col-lg-6 col-md-12 text-center text-lg-start">
+            <div className="as-eyebrow mb-3">
+              <span className="as-eyebrow-dot" aria-hidden="true" />
+              <span>64-bit Paise Ledger · 13-Week ML Runway</span>
+            </div>
 
-      <div className="row align-items-center">
+            <h1 className="as-hero-title mb-3">
+              Predict Cash Deficits.
+              <br />
+              <span className="as-hero-accent">Operate With Confidence.</span>
+            </h1>
 
-        {/* Left Section */}
-        <div className="col-lg-6 col-md-12 text-center text-lg-start">
+            <p
+              className="lead mt-3 mx-auto mx-lg-0"
+              style={{ color: "#475569", maxWidth: "540px", fontSize: "1.1rem" }}
+            >
+              AI-powered cash flow intelligence for small businesses. Connect your
+              invoices, expenses, and obligations for an explainable 13-week
+              liquidity forecast.
+            </p>
 
-          <h1
-            className="display-4 fw-bold"
-            style={{
-              color: "#1E3A8A",
-              lineHeight: "1.3"
-            }}
-          >
-            Trade Smarter.
-            <br />
-            Build Wealth Faster.
-          </h1>
+            <p
+              className="small mb-4"
+              style={{ color: "#64748B", maxWidth: "520px" }}
+            >
+              Built for small wholesalers and service enterprises managing
+              unpredictable customer payment timings.
+            </p>
 
-          <p
-            className="lead text-muted mt-4"
-          >
-            Your personal stock trading and
-            portfolio management platform
-            powered by real-time analytics.
-          </p>
+            <div className="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap mt-2">
+              <a
+                href={`${dashboardUrl}/signup`}
+                className="btn btn-primary fs-6 px-4 py-2"
+                style={{ borderRadius: "10px" }}
+              >
+                Get Started
+                <i className="fa fa-arrow-right ms-2" aria-hidden="true" />
+              </a>
 
-          <p className="text-secondary">
-            Invest in stocks, derivatives,
-            mutual funds, ETFs, bonds,
-            and much more.
-          </p>
+              <a
+                href={`${dashboardUrl}/login`}
+                className="btn btn-outline-primary fs-6 px-4 py-2"
+                style={{ borderRadius: "10px" }}
+              >
+                Sign In to Terminal
+              </a>
+            </div>
 
-          {/* <Link
-            to="/signup"
-            className="btn btn-primary btn-lg mt-3 px-5"
-          >
-            Get Started
-          </Link> */}
+            <div className="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mt-4 pt-2 small" style={{ color: "#475569" }}>
+              <span>
+                <i className="fa fa-check-circle me-1" style={{ color: "#10B981" }} aria-hidden="true" />
+                64-bit Paise Ledger
+              </span>
+              <span>
+                <i className="fa fa-check-circle me-1" style={{ color: "#10B981" }} aria-hidden="true" />
+                GST &amp; NPCI UPI QR
+              </span>
+              <span>
+                <i className="fa fa-check-circle me-1" style={{ color: "#10B981" }} aria-hidden="true" />
+                13-Week ML Forecast
+              </span>
+              <span>
+                <i className="fa fa-check-circle me-1" style={{ color: "#10B981" }} aria-hidden="true" />
+                Multi-Org RBAC
+              </span>
+            </div>
+          </div>
 
-          <div
-  className="d-flex gap-3 justify-content-center flex-wrap mt-4"
->
-  <a
-    href="/signup"
-    className="btn btn-primary fs-5 px-4"
-  >
-    Sign Up
-  </a>
-
-  <a
-    href="https://arthsphere-dashboard.onrender.com"
-    className="btn btn-outline-primary fs-5 px-4"
-    target="_blank"
-    rel="noreferrer"
-  >
-    Open Dashboard
-  </a>
-</div>
-
+          {/* Right Interactive Financial Sandbox */}
+          <div className="col-lg-6 col-md-12">
+            <HeroFinancialSandbox />
+          </div>
         </div>
-
-        {/* Right Section */}
-        <div className="col-lg-6 col-md-12 text-center mt-5 mt-lg-0">
-
-          <img
-            src="images/homeHero.png"
-            alt="Trading Dashboard"
-            className="img-fluid hero-image"
-          />
-
-        </div>
-
       </div>
-
-    </div>
+    </section>
   );
 }
 

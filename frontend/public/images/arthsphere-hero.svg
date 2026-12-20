@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="680" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <linearGradient id="areaGrad" x1="0" y1="210" x2="0" y2="370" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.01"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="680" height="460" rx="18" fill="url(#bgGrad)"/>
+
+  <!-- Main Window -->
+  <rect x="24" y="24" width="632" height="412" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- Window Top Bar -->
+  <rect x="24" y="24" width="632" height="44" rx="14" fill="#0F172A"/>
+  <rect x="24" y="54" width="632" height="14" fill="#0F172A"/>
+  <circle cx="48" cy="46" r="5" fill="#EF4444"/>
+  <circle cx="66" cy="46" r="5" fill="#F59E0B"/>
+  <circle cx="84" cy="46" r="5" fill="#10B981"/>
+  <text x="112" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">ARTHSPHERE TERMINAL</text>
+  <rect x="495" y="36" width="142" height="20" rx="10" fill="#1E293B"/>
+  <circle cx="508" cy="46" r="3.5" fill="#10B981"/>
+  <text x="518" y="50" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#94A3B8">LIVE LEDGER · INR</text>
+
+  <!-- KPI Cards Row -->
+  <rect x="44" y="86" width="140" height="74" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="56" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748B">CASH BALANCE</text>
+  <text x="56" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#059669">₹14,82,500</text>
+  <text x="56" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#10B981">+₹2.4L above safety floor</text>
+
+  <rect x="196" y="86" width="140" height="74" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="208" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748B">RECEIVABLES (AR)</text>
+  <text x="208" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#2563EB">₹6,40,000</text>
+  <text x="208" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#64748B">4 open GST invoices</text>
+
+  <rect x="348" y="86" width="140" height="74" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="360" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748B">PAYABLES (AP)</text>
+  <text x="360" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#D97706">₹3,18,200</text>
+  <text x="360" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#64748B">2 bills due in 14d</text>
+
+  <rect x="500" y="86" width="136" height="74" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="512" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" fill="#64748B">NET GST (ITC)</text>
+  <text x="512" y="131" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">₹42,840</text>
+  <text x="512" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#2563EB">Due 20th · ITC offset</text>
+
+  <!-- Forecast Chart Panel -->
+  <rect x="44" y="176" width="388" height="240" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="60" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">13-Week Cash Runway Forecast (P10 / P50 / P90)</text>
+  <rect x="336" y="186" width="82" height="20" rx="6" fill="#EFF6FF"/>
+  <text x="346" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#2563EB">ML ENGINE</text>
+
+  <!-- Grid lines -->
+  <line x1="60" y1="230" x2="416" y2="230" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="60" y1="270" x2="416" y2="270" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="60" y1="310" x2="416" y2="310" stroke="#F1F5F9" stroke-width="1"/>
+  <line x1="60" y1="350" x2="416" y2="350" stroke="#FECACA" stroke-dasharray="4 4" stroke-width="1.2"/>
+  <text x="340" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="600" fill="#DC2626">Safety Floor</text>
+
+  <!-- Confidence Band & Curve -->
+  <path d="M 64 295 C 120 278, 170 302, 224 268 C 276 236, 336 250, 412 216 L 412 276 C 336 300, 276 292, 224 316 C 170 340, 120 318, 64 312 Z" fill="url(#areaGrad)"/>
+  <path d="M 64 302 C 120 294, 170 318, 224 288 C 276 260, 336 270, 412 242" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="224" cy="288" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="412" cy="242" r="4.5" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- X-axis labels -->
+  <text x="62" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#94A3B8">W1</text>
+  <text x="148" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#94A3B8">W4</text>
+  <text x="234" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#94A3B8">W7</text>
+  <text x="320" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#94A3B8">W10</text>
+  <text x="396" y="394" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#94A3B8">W13</text>
+
+  <!-- Right Action Card: Invoice & UPI QR -->
+  <rect x="446" y="176" width="190" height="240" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="462" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A">GST Invoice · INV-208</text>
+  <rect x="462" y="210" width="66" height="18" rx="9" fill="#DCFCE7"/>
+  <text x="473" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="700" fill="#166534">UPI READY</text>
+
+  <text x="462" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">Bajaj Retail Pvt Ltd</text>
+  <text x="462" y="262" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#475569">GSTIN: 27AABCB1234F1Z5</text>
+  <text x="462" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">₹1,77,000.00</text>
+  <text x="462" y="301" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#64748B">Incl. 18% CGST + SGST</text>
+
+  <!-- Stylized QR Block -->
+  <rect x="462" y="316" width="64" height="64" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="469" y="323" width="16" height="16" rx="2" fill="#0F172A"/>
+  <rect x="473" y="327" width="8" height="8" fill="#FFFFFF"/>
+  <rect x="503" y="323" width="16" height="16" rx="2" fill="#0F172A"/>
+  <rect x="507" y="327" width="8" height="8" fill="#FFFFFF"/>
+  <rect x="469" y="357" width="16" height="16" rx="2" fill="#0F172A"/>
+  <rect x="473" y="361" width="8" height="8" fill="#FFFFFF"/>
+  <rect x="492" y="344" width="7" height="7" fill="#2563EB"/>
+  <rect x="503" y="350" width="7" height="7" fill="#0F172A"/>
+  <rect x="492" y="361" width="12" height="10" fill="#0F172A"/>
+  <rect x="510" y="364" width="8" height="8" fill="#10B981"/>
+
+  <text x="536" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F172A">NPCI UPI QR</text>
+  <text x="536" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#64748B">Auto-reconciles</text>
+  <text x="536" y="364" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#64748B">via webhook</text>
+  <rect x="462" y="390" width="158" height="16" rx="4" fill="#2563EB"/>
+  <text x="495" y="401" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="600" fill="#FFFFFF">Download GST PDF</text>
+</svg>

@@ -1,318 +1,392 @@
-// require("dotenv").config();
-
-// const express = require("express");
-// const mongoose = require("mongoose");
-// const bodyParser = require("body-parser");
-// const cors = require("cors");
-
-
-// const { HoldingsModel } = require("./model/HoldingsModel");
-
-// const { PositionsModel } = require("./model/PositionsModel");
-// const { OrdersModel } = require("./model/OrdersModel");
-
-// const PORT = process.env.PORT || 3002;
-// const uri = process.env.MONGO_URL;
-
-// const app = express();
-
-// app.use(cors());
-// app.use(bodyParser.json());
-// app.use(express.json());
-
-// const authRoutes =
-//     require("./routes/authRoutes");
-// // app.get("/addHoldings", async (req, res) => {
-// //   let tempHoldings = [
-// //     {
-// //       name: "BHARTIARTL",
-// //       qty: 2,
-// //       avg: 538.05,
-// //       price: 541.15,
-// //       net: "+0.58%",
-// //       day: "+2.99%",
-// //     },
-// //     {
-// //       name: "HDFCBANK",
-// //       qty: 2,
-// //       avg: 1383.4,
-// //       price: 1522.35,
-// //       net: "+10.04%",
-// //       day: "+0.11%",
-// //     },
-// //     {
-// //       name: "HINDUNILVR",
-// //       qty: 1,
-// //       avg: 2335.85,
-// //       price: 2417.4,
-// //       net: "+3.49%",
-// //       day: "+0.21%",
-// //     },
-// //     {
-// //       name: "INFY",
-// //       qty: 1,
-// //       avg: 1350.5,
-// //       price: 1555.45,
-// //       net: "+15.18%",
-// //       day: "-1.60%",
-// //       isLoss: true,
-// //     },
-// //     {
-// //       name: "ITC",
-// //       qty: 5,
-// //       avg: 202.0,
-// //       price: 207.9,
-// //       net: "+2.92%",
-// //       day: "+0.80%",
-// //     },
-// //     {
-// //       name: "KPITTECH",
-// //       qty: 5,
-// //       avg: 250.3,
-// //       price: 266.45,
-// //       net: "+6.45%",
-// //       day: "+3.54%",
-// //     },
-// //     {
-// //       name: "M&M",
-// //       qty: 2,
-// //       avg: 809.9,
-// //       price: 779.8,
-// //       net: "-3.72%",
-// //       day: "-0.01%",
-// //       isLoss: true,
-// //     },
-// //     {
-// //       name: "RELIANCE",
-// //       qty: 1,
-// //       avg: 2193.7,
-// //       price: 2112.4,
-// //       net: "-3.71%",
-// //       day: "+1.44%",
-// //     },
-// //     {
-// //       name: "SBIN",
-// //       qty: 4,
-// //       avg: 324.35,
-// //       price: 430.2,
-// //       net: "+32.63%",
-// //       day: "-0.34%",
-// //       isLoss: true,
-// //     },
-// //     {
-// //       name: "SGBMAY29",
-// //       qty: 2,
-// //       avg: 4727.0,
-// //       price: 4719.0,
-// //       net: "-0.17%",
-// //       day: "+0.15%",
-// //     },
-// //     {
-// //       name: "TATAPOWER",
-// //       qty: 5,
-// //       avg: 104.2,
-// //       price: 124.15,
-// //       net: "+19.15%",
-// //       day: "-0.24%",
-// //       isLoss: true,
-// //     },
-// //     {
-// //       name: "TCS",
-// //       qty: 1,
-// //       avg: 3041.7,
-// //       price: 3194.8,
-// //       net: "+5.03%",
-// //       day: "-0.25%",
-// //       isLoss: true,
-// //     },
-// //     {
-// //       name: "WIPRO",
-// //       qty: 4,
-// //       avg: 489.3,
-// //       price: 577.75,
-// //       net: "+18.08%",
-// //       day: "+0.32%",
-// //     },
-// //   ];
-
-// //   tempHoldings.forEach((item) => {
-// //     let newHolding = new HoldingsModel({
-// //       name: item.name,
-// //       qty: item.qty,
-// //       avg: item.avg,
-// //       price: item.price,
-// //       net: item.day,
-// //       day: item.day,
-// //     });
-
-// //     newHolding.save();
-// //   });
-// //   res.send("Done!");
-// // });
-
-// // app.get("/addPositions", async (req, res) => {
-// //   let tempPositions = [
-// //     {
-// //       product: "CNC",
-// //       name: "EVEREADY",
-// //       qty: 2,
-// //       avg: 316.27,
-// //       price: 312.35,
-// //       net: "+0.58%",
-// //       day: "-1.24%",
-// //       isLoss: true,
-// //     },
-// //     {
-// //       product: "CNC",
-// //       name: "JUBLFOOD",
-// //       qty: 1,
-// //       avg: 3124.75,
-// //       price: 3082.65,
-// //       net: "+10.04%",
-// //       day: "-1.35%",
-// //       isLoss: true,
-// //     },
-// //   ];
-
-// //   tempPositions.forEach((item) => {
-// //     let newPosition = new PositionsModel({
-// //       product: item.product,
-// //       name: item.name,
-// //       qty: item.qty,
-// //       avg: item.avg,
-// //       price: item.price,
-// //       net: item.net,
-// //       day: item.day,
-// //       isLoss: item.isLoss,
-// //     });
-
-// //     newPosition.save();
-// //   });
-// //   res.send("Done!");
-// // });
-
-// app.get("/allHoldings", async (req, res) => {
-//   let allHoldings = await HoldingsModel.find({});
-//   res.json(allHoldings);
-// });
-
-// app.get("/allPositions", async (req, res) => {
-//   let allPositions = await PositionsModel.find({});
-//   res.json(allPositions);
-// });
-
-// app.post("/newOrder", async (req, res) => {
-//   let newOrder = new OrdersModel({
-//     name: req.body.name,
-//     qty: req.body.qty,
-//     price: req.body.price,
-//     mode: req.body.mode,
-//   });
-
-//   newOrder.save();
-
-//   res.send("Order saved!");
-// });
-
-// //Routes 
-// app.use("/api/auth",authRoutes);
-
-// app.listen(PORT, () => {
-//   console.log("App started!");
-//   mongoose.connect(uri);
-//   console.log("DB started!");
-// });
-
-
 require("dotenv").config();
 
 const express = require("express");
+const path = require("path");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const helmet = require("helmet");
+const swaggerUi = require("swagger-ui-express");
+const YAML = require("yamljs");
+const { z } = require("zod");
 
+// Legacy models preserved for backward compatibility with trading prototype
 const { HoldingsModel } = require("./model/HoldingsModel");
 const { PositionsModel } = require("./model/PositionsModel");
 const { OrdersModel } = require("./model/OrdersModel");
 
+// Security & Context Middlewares
+const authMiddleware = require("./middleware/authMiddleware");
+const businessContextMiddleware = require("./middleware/businessContextMiddleware");
+const roleMiddleware = require("./middleware/roleMiddleware");
+const {
+  sanitizeInputMiddleware,
+  validateBody,
+  createRateLimiters,
+} = require("./middleware/securityMiddleware");
+const { checkTransactionSupport } = require("./utils/transactionManager");
+const { getCacheHealth } = require("./utils/redisClient");
+const {
+  connectWithRetry,
+  scheduleBackgroundReconnect,
+} = require("./utils/dbConnection");
+
+// Routes
 const authRoutes = require("./routes/authRoutes");
+const customerRoutes = require("./routes/customerRoutes");
+const supplierRoutes = require("./routes/supplierRoutes");
+const invoiceRoutes = require("./routes/invoiceRoutes");
+const supplierBillRoutes = require("./routes/supplierBillRoutes");
+const operatingExpenseRoutes = require("./routes/operatingExpenseRoutes");
+const businessMemberRoutes = require("./routes/businessMemberRoutes");
+const businessRoutes = require("./routes/businessRoutes");
+const ledgerRoutes = require("./routes/ledgerRoutes");
+const auditRoutes = require("./routes/auditRoutes");
+const webhookRoutes = require("./routes/webhookRoutes");
+const automationRoutes = require("./routes/automationRoutes");
+const reconciliationRoutes = require("./routes/reconciliationRoutes");
+const forecastRoutes = require("./routes/forecastRoutes");
+const reportRoutes = require("./routes/reportRoutes");
+const eventRoutes = require("./routes/eventRoutes");
+const openBankingRoutes = require("./routes/openBankingRoutes");
+const { startAutomationScheduler } = require("./jobs/scheduler");
+
+const openApiSpec = YAML.load(path.join(__dirname, "docs", "openapi.yaml"));
 
 const app = express();
 
-const PORT = process.env.PORT || 3002;
-const uri = process.env.MONGO_URL;
+const PORT = parseInt(process.env.PORT, 10) || 3002;
+const isProduction = process.env.NODE_ENV === "production";
 
-// Middleware
-app.use(cors());
-app.use(express.json());
+function validateRuntimeConfig() {
+  const uri = process.env.MONGO_URL;
+  const jwtSecret = process.env.JWT_SECRET;
 
-// Health check route
-app.get("/", (req, res) => {
-    res.send("Zerodha Clone Backend Running");
-});
-
-// Authentication routes
-app.use("/api/auth", authRoutes);
-
-// Holdings
-app.get("/allHoldings", async (req, res) => {
-    try {
-        const allHoldings = await HoldingsModel.find({});
-        res.status(200).json(allHoldings);
-    } catch (error) {
-        res.status(500).json({
-            message: error.message,
-        });
+  if (!uri) {
+    console.error("FATAL CONFIG ERROR: MONGO_URL environment variable is missing.");
+    if (isProduction) {
+      process.exit(1);
     }
-});
+  }
 
-// Positions
-app.get("/allPositions", async (req, res) => {
-    try {
-        const allPositions = await PositionsModel.find({});
-        res.status(200).json(allPositions);
-    } catch (error) {
-        res.status(500).json({
-            message: error.message,
-        });
+  if (!jwtSecret) {
+    console.error("FATAL CONFIG ERROR: JWT_SECRET environment variable is missing.");
+    if (isProduction) {
+      process.exit(1);
     }
-});
-
-// Orders
-app.post("/newOrder", async (req, res) => {
-    try {
-        const newOrder = new OrdersModel({
-            name: req.body.name,
-            qty: req.body.qty,
-            price: req.body.price,
-            mode: req.body.mode,
-        });
-
-        await newOrder.save();
-
-        res.status(201).json({
-            message: "Order saved successfully",
-        });
-    } catch (error) {
-        res.status(500).json({
-            message: error.message,
-        });
-    }
-});
-
-// Start Server
-async function startServer() {
-    try {
-        await mongoose.connect(uri);
-
-        console.log("MongoDB Connected");
-
-        app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
-        });
-    } catch (error) {
-        console.log("Database connection failed");
-        console.log(error.message);
-    }
+  } else if (
+    isProduction &&
+    (jwtSecret === "mysecretkey123" ||
+      jwtSecret.includes("example") ||
+      jwtSecret.length < 32)
+  ) {
+    console.error(
+      "FATAL SECURITY ERROR: JWT_SECRET is using an insecure or default development value in production."
+    );
+    process.exit(1);
+  }
 }
 
-startServer();
+// Security Headers
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  })
+);
+
+// CORS Configuration
+const allowedOrigins = [
+  process.env.FRONTEND_URL || "http://localhost:3000",
+  process.env.DASHBOARD_URL || "http://localhost:3001",
+  "http://localhost:3000",
+  "http://localhost:3001",
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS origin not allowed: ${origin}`));
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "x-business-id",
+      "Idempotency-Key",
+      "x-idempotency-key",
+    ],
+  })
+);
+
+// Strict JSON body size cap (capturing rawBody for webhook HMAC verification) & NoSQL guard
+app.use(
+  express.json({
+    limit: "256kb",
+    verify: (req, res, buf) => {
+      req.rawBody = buf;
+    },
+  })
+);
+app.use(sanitizeInputMiddleware);
+
+// Rate Limiters
+const { authRateLimiter, apiRateLimiter } = createRateLimiters();
+app.use("/api/auth/login", authRateLimiter);
+app.use("/api/auth/register", authRateLimiter);
+app.use("/api", apiRateLimiter);
+
+// API Health & Readiness Check
+async function checkMlServiceHealth() {
+  const mlUrl = process.env.ML_SERVICE_URL || "http://127.0.0.1:8001";
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 800);
+  if (typeof timer.unref === "function") timer.unref();
+  try {
+    const resp = await fetch(`${mlUrl}/health`, { signal: controller.signal });
+    return { url: mlUrl, reachable: resp.ok };
+  } catch (_) {
+    return { url: mlUrl, reachable: false };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+app.get("/api/health", async (req, res) => {
+  const dbConnected = mongoose.connection.readyState === 1;
+  const [txSupport, mlHealth] = await Promise.all([
+    dbConnected
+      ? checkTransactionSupport(mongoose.connection)
+      : Promise.resolve({ supported: false, topologyType: "DISCONNECTED" }),
+    checkMlServiceHealth(),
+  ]);
+
+  res.status(200).json({
+    status: dbConnected || !process.env.MONGO_URL ? "ok" : "degraded",
+    service: "ArthSphere API",
+    environment: process.env.NODE_ENV || "development",
+    uptimeSeconds: Math.round(process.uptime()),
+    timestamp: new Date().toISOString(),
+    database: {
+      connected: dbConnected,
+      topologyType: txSupport.topologyType,
+      transactionsSupported: txSupport.supported,
+    },
+    cache: getCacheHealth(),
+    mlService: mlHealth,
+  });
+});
+
+// Root route (Backward compatible)
+app.get("/", (req, res) => {
+  res.send("ArthSphere Backend Running");
+});
+
+// OpenAPI / Swagger Documentation
+app.get("/api/docs.json", (req, res) => res.status(200).json(openApiSpec));
+app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(openApiSpec));
+
+// Core ArthSphere Routes
+app.use("/api/auth", authRoutes);
+app.use("/api/customers", customerRoutes);
+app.use("/api/suppliers", supplierRoutes);
+app.use("/api/invoices", invoiceRoutes);
+app.use("/api/supplier-bills", supplierBillRoutes);
+app.use("/api/operating-expenses", operatingExpenseRoutes);
+app.use("/api/businesses/members", businessMemberRoutes);
+app.use("/api/businesses", businessRoutes);
+app.use("/api/ledger", ledgerRoutes);
+app.use("/api/audit-logs", auditRoutes);
+app.use("/api/webhooks", webhookRoutes);
+app.use("/api/automation", automationRoutes);
+app.use("/api/reconciliation", reconciliationRoutes);
+app.use("/api/forecast", forecastRoutes);
+app.use("/api/reports", reportRoutes);
+app.use("/api/events", eventRoutes);
+app.use("/api/open-banking", openBankingRoutes);
+
+// ==========================================
+// Legacy Stock Trading Endpoints (Deprecated)
+// Disabled in production unless ENABLE_LEGACY_TRADING_ROUTES=true
+// ==========================================
+const legacyOrderSchema = z.object({
+  name: z.string().trim().min(1, "Instrument name is required").max(50),
+  qty: z.number().finite().positive("Quantity must be greater than 0"),
+  price: z.number().finite().nonnegative("Price cannot be negative"),
+  mode: z.enum(["BUY", "SELL"]),
+});
+
+const legacyGateMiddleware = (req, res, next) => {
+  const flag = process.env.ENABLE_LEGACY_TRADING_ROUTES;
+  const enabled = isProduction ? flag === "true" : flag !== "false";
+  if (!enabled) {
+    return res.status(404).json({
+      error: {
+        message: `Endpoint ${req.method} ${req.originalUrl} not found.`,
+        code: "NOT_FOUND",
+      },
+    });
+  }
+  res.setHeader("X-Deprecated-Endpoint", "true");
+  return next();
+};
+
+const legacyProdAuthMiddleware = (req, res, next) => {
+  if (isProduction) {
+    return authMiddleware(req, res, next);
+  }
+  return next();
+};
+
+app.get(
+  "/allHoldings",
+  legacyGateMiddleware,
+  legacyProdAuthMiddleware,
+  async (req, res, next) => {
+    try {
+      const allHoldings = await HoldingsModel.find({});
+      res.status(200).json(allHoldings);
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+app.get(
+  "/allPositions",
+  legacyGateMiddleware,
+  legacyProdAuthMiddleware,
+  async (req, res, next) => {
+    try {
+      const allPositions = await PositionsModel.find({});
+      res.status(200).json(allPositions);
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+app.post(
+  "/newOrder",
+  legacyGateMiddleware,
+  authMiddleware,
+  businessContextMiddleware,
+  roleMiddleware(["OWNER", "ADMIN", "MEMBER"]),
+  validateBody(legacyOrderSchema),
+  async (req, res, next) => {
+    try {
+      const newOrder = new OrdersModel({
+        name: req.body.name,
+        qty: req.body.qty,
+        price: req.body.price,
+        mode: req.body.mode,
+      });
+
+      await newOrder.save();
+
+      res.status(201).json({
+        message: "Order saved successfully",
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+// 404 Handler for Unrecognized Endpoints
+app.use((req, res) => {
+  res.status(404).json({
+    error: {
+      message: `Endpoint ${req.method} ${req.originalUrl} not found.`,
+      code: "NOT_FOUND",
+    },
+  });
+});
+
+// Centralized JSON Error Handler
+app.use((err, req, res, next) => {
+  if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+    return res.status(400).json({
+      error: {
+        message: "Malformed JSON payload in request body.",
+        code: "INVALID_JSON",
+      },
+    });
+  }
+
+  if (err.type === "entity.too.large") {
+    return res.status(413).json({
+      error: {
+        message: "Request payload exceeds the 256kb limit.",
+        code: "PAYLOAD_TOO_LARGE",
+      },
+    });
+  }
+
+  const statusCode = err.status || err.statusCode || 500;
+  console.error("API Error:", err.message);
+
+  const errorPayload = {
+    message:
+      isProduction && statusCode === 500
+        ? "An unexpected internal server error occurred."
+        : err.message || "Internal Server Error",
+    code: err.code || "SERVER_ERROR",
+  };
+
+  if (err.details) {
+    errorPayload.details = err.details;
+    if (err.details.field) {
+      errorPayload.field = err.details.field;
+    }
+  }
+
+  res.status(statusCode).json({
+    error: errorPayload,
+  });
+});
+
+// Server Initialization
+async function startServer() {
+  validateRuntimeConfig();
+  const uri = process.env.MONGO_URL;
+  let dbConnected = false;
+
+  if (uri) {
+    try {
+      await connectWithRetry(uri);
+      dbConnected = true;
+      console.log("MongoDB Connected");
+    } catch (error) {
+      console.error("Database connection failed:", error.message);
+      if (isProduction) {
+        process.exit(1);
+      }
+      console.warn(
+        "Starting server in degraded mode (DB disconnected) and retrying MongoDB connection in the background..."
+      );
+      scheduleBackgroundReconnect(uri, () => {
+        startAutomationScheduler();
+      });
+    }
+  } else {
+    console.warn(
+      "Warning: MONGO_URL not provided. Server starting without database connection."
+    );
+  }
+
+  app.listen(PORT, () => {
+    console.log(`ArthSphere Backend running on port ${PORT}`);
+    if (dbConnected || !uri) {
+      startAutomationScheduler();
+    }
+  });
+}
+
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = app;

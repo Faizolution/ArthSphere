@@ -1,30 +1,55 @@
-import React from 'react';
+import React from "react";
+import { Link } from "react-router-dom";
 
-function Education(){
-    return (
-        <div className='container mt-5'>
-            <div className='row'>
-               <div className='col-6'>
-                    <img src='images/education.svg' style={{width:"78%"}} />
-                </div>
-
-                <div className='col-6'>
-                  <h1 className='mb-3 fs-2'> Free and open market education</h1>
-                  <p>Varsity, the largest online stock market education book in the world covering everything from the basics to advanced trading.</p>
-               <a href='/' style={{textDecoration:"none" }}>Varsity
-                 <i className="fa fa-long-arrow-right" aria-hidden="true"></i></a>
-
-                 <p className='mt-5'>TradingQ&A, the most active trading and investment community in India for all your market related queries.</p>
-               <a href='/' style={{textDecoration:"none" }}>Try kite demo
-                 <i className="fa fa-long-arrow-right" aria-hidden="true"></i></a>
-
-               </div>
-               <div className='col-2'></div>
-               <div className='col-6'>
-               
-               </div>
-            </div>
+function Education() {
+  return (
+    <div className="container mt-5">
+      <div className="row align-items-center">
+        <div
+          className="col-12 col-md-6 mb-4 mb-md-0 text-center position-relative"
+          style={{ zIndex: 1 }}
+        >
+          <img
+            src="images/arthsphere-playbook.svg"
+            alt="Working Capital Playbooks"
+            className="img-fluid rounded"
+            style={{ maxWidth: "460px", width: "100%", height: "auto" }}
+          />
         </div>
-    ); 
+
+        <div
+          className="col-12 col-md-6 position-relative"
+          style={{ zIndex: 2 }}
+        >
+          <h1 className="mb-3 fs-2">Practical Cash-Flow Playbooks</h1>
+          <p className="text-muted">
+            Learn how wholesalers and service businesses shorten Days Sales
+            Outstanding (DSO), track Input Tax Credit (ITC), and maintain
+            healthy cash buffers.
+          </p>
+          <Link
+            to="/about"
+            style={{ textDecoration: "none", whiteSpace: "nowrap" }}
+          >
+            Our Architecture{" "}
+            <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
+          </Link>
+
+          <p className="mt-4 text-muted">
+            Need help configuring GSTINs, team roles, or opening balances? Visit
+            our support desk for step-by-step guidance.
+          </p>
+          <Link
+            to="/support"
+            style={{ textDecoration: "none", whiteSpace: "nowrap" }}
+          >
+            Support Center{" "}
+            <i className="fa fa-long-arrow-right" aria-hidden="true"></i>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
 }
-export default Education; 
+
+export default Education;

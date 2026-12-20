@@ -1,0 +1,452 @@
+openapi: 3.0.3
+info:
+  title: ArthSphere API
+  version: 2.0.0
+  description: >
+    Multi-tenant SMB Financial Management & Cash-Flow Intelligence API.
+    All monetary values are represented as exact integers in minor currency units (paise, 1 INR = 100 paise).
+servers:
+  - url: http://localhost:3002
+    description: Local Development Server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    BusinessContextHeader:
+      name: x-business-id
+      in: header
+      required: false
+      schema:
+        type: string
+      description: Active Business ObjectId (falls back to JWT defaultBusinessId).
+    IdempotencyKeyHeader:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+      description: Optional idempotency key for safe payment retries.
+security:
+  - bearerAuth: []
+paths:
+  /api/health:
+    get:
+      summary: Service and database readiness diagnostics
+      security: []
+      responses:
+        "200":
+          description: Service operational status and MongoDB transaction capability
+  /api/auth/register:
+    post:
+      summary: Register user, provision Business atomically, and issue JWT + refresh token
+      security: []
+      responses:
+        "201":
+          description: User and business created
+  /api/auth/login:
+    post:
+      summary: Authenticate user and issue JWT + rotating refresh token
+      security: []
+      responses:
+        "200":
+          description: Login successful
+  /api/auth/refresh:
+    post:
+      summary: Rotate refresh token and issue a fresh JWT
+      security: []
+      responses:
+        "200":
+          description: Session refreshed
+  /api/auth/logout:
+    post:
+      summary: Revoke refresh token(s)
+      security: []
+      responses:
+        "200":
+          description: Logged out
+  /api/auth/me:
+    get:
+      summary: Get current user profile and authorized businesses
+      responses:
+        "200":
+          description: User profile and memberships
+  /api/businesses:
+    get:
+      summary: List all businesses the user belongs to
+      responses:
+        "200":
+          description: List of businesses
+    post:
+      summary: Create an additional business organization
+      responses:
+        "201":
+          description: Business created
+  /api/businesses/current:
+    get:
+      summary: Get active business settings
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Business configuration
+    patch:
+      summary: Update active business cash balance, safety threshold, GSTIN, or currency
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Updated business configuration
+  /api/businesses/members:
+    get:
+      summary: List business team members and roles
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Team members list
+  /api/businesses/members/invite:
+    post:
+      summary: Invite an existing ArthSphere user into the active business
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "201":
+          description: Member added
+  /api/customers:
+    get:
+      summary: List business-scoped customers
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Paginated customers
+    post:
+      summary: Create a customer
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "201":
+          description: Customer created
+  /api/suppliers:
+    get:
+      summary: List business-scoped suppliers
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Paginated suppliers
+    post:
+      summary: Create a supplier
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "201":
+          description: Supplier created
+  /api/invoices:
+    get:
+      summary: List invoices with receivables summary KPIs
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Paginated invoices and receivables KPIs
+    post:
+      summary: Create a DRAFT or ISSUED invoice
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "201":
+          description: Invoice created
+  /api/invoices/{id}/payments:
+    post:
+      summary: Record an idempotent, ACID-transactional PaymentReceipt
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/BusinessContextHeader"
+        - $ref: "#/components/parameters/IdempotencyKeyHeader"
+      responses:
+        "201":
+          description: Receipt recorded
+        "200":
+          description: Idempotent replay
+  /api/supplier-bills:
+    get:
+      summary: List supplier bills with payables KPIs
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Paginated supplier bills and summary
+    post:
+      summary: Create a DRAFT or RECEIVED supplier bill
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "201":
+          description: Supplier bill created
+  /api/supplier-bills/{id}/receive:
+    post:
+      summary: Transition a DRAFT supplier bill to RECEIVED
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Supplier bill marked RECEIVED
+  /api/supplier-bills/{id}/payments:
+    post:
+      summary: Record an idempotent, ACID-transactional SupplierBillPayment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/BusinessContextHeader"
+        - $ref: "#/components/parameters/IdempotencyKeyHeader"
+      responses:
+        "201":
+          description: Supplier payment recorded
+  /api/operating-expenses:
+    get:
+      summary: List operating expenses with category & status aggregations
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Paginated operating expenses and summary
+    post:
+      summary: Create an UNPAID or PAID operating expense
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "201":
+          description: Operating expense created
+  /api/operating-expenses/{id}/pay:
+    post:
+      summary: Mark an UNPAID operating expense as PAID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Operating expense paid
+  /api/ledger/summary:
+    get:
+      summary: Authoritative cash balance, AR/AP aging buckets, and GST ITC summary
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Authoritative working-capital summary in integer paise
+  /api/audit-logs:
+    get:
+      summary: List immutable business audit logs (OWNER/ADMIN only)
+      parameters:
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Paginated audit log events
+  /api/invoices/{id}/pdf:
+    get:
+      summary: Download GST-ready PDF invoice with embedded NPCI UPI QR code
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/BusinessContextHeader"
+      responses:
+        "200":
+          description: Binary PDF document
+  /api/webhooks/razorpay:
+    post:
+      summary: HMAC-SHA256 verified Razorpay payment webhook for idempotent invoice settlement
+      security: []
+      responses:
+        "201":
+          description: Payment settled
+        "200":
+          description: Idempotent replay
+  /api/automation/recurring-rules:
+    get:
+      summary: List recurring expense/invoice rules
+      responses:
+        "200":
+          description: Recurring rules list
+    post:
+      summary: Create a recurring expense or draft invoice rule
+      responses:
+        "201":
+          description: Rule created
+  /api/automation/recurring-rules/run:
+    post:
+      summary: Execute due recurring rules immediately
+      responses:
+        "200":
+          description: Execution summary
+  /api/automation/reminders/dispatch:
+    post:
+      summary: Send payment reminders and safety-threshold cash alerts
+      responses:
+        "200":
+          description: Dispatch summary
+  /api/reconciliation/preview:
+    post:
+      summary: Parse bank CSV and score matches against open invoices, bills, and expenses
+      responses:
+        "200":
+          description: Scored match proposals
+  /api/reconciliation/commit:
+    post:
+      summary: Idempotently commit approved bank statement matches
+      responses:
+        "200":
+          description: Commit summary
+  /api/forecast/13-week:
+    get:
+      summary: Generate 13-week P10/P50/P90 cash-flow forecast and explainable deficit drivers
+      responses:
+        "200":
+          description: 13-week forecast trajectory
+  /api/forecast/simulate:
+    post:
+      summary: Run counterfactual What-If cash-flow simulation
+      responses:
+        "200":
+          description: Baseline vs simulated forecast comparison
+  /api/forecast/anomalies:
+    get:
+      summary: Detect spend outliers and potential duplicate payments
+      responses:
+        "200":
+          description: Ranked anomaly alerts
+  /api/forecast/suggest-category:
+    post:
+      summary: Suggest OperatingExpense category from description using TF-IDF classifier
+      responses:
+        "200":
+          description: Suggested category and confidence
+  /api/forecast/snapshots:
+    post:
+      summary: Save forecast snapshot for closed-loop accuracy tracking
+      responses:
+        "201":
+          description: Snapshot saved
+  /api/forecast/accuracy:
+    get:
+      summary: Evaluate historical forecast snapshots against actual ledger cash (MAPE)
+      responses:
+        "200":
+          description: Forecast accuracy report
+  /api/reports/pnl:
+    get:
+      summary: Generate accrual Profit & Loss statement with monthly breakdown
+      responses:
+        "200":
+          description: Profit & Loss report
+  /api/reports/cashflow:
+    get:
+      summary: Generate Direct Cash-Flow statement from receipts, bill payments, and paid expenses
+      responses:
+        "200":
+          description: Direct cash-flow report
+  /api/reports/gst-summary:
+    get:
+      summary: Generate Output GST vs Input Tax Credit (ITC) summary and document schedule
+      responses:
+        "200":
+          description: GST ITC summary
+  /api/reports/export:
+    get:
+      summary: Export P&L, cash-flow, GST, or aging report as CSV, XLSX, or PDF
+      responses:
+        "200":
+          description: Binary or CSV downloadable report attachment
+  /api/events/stream:
+    get:
+      summary: Subscribe to business-scoped Server-Sent Events (SSE) real-time ledger & payment stream
+      responses:
+        "200":
+          description: text/event-stream live notification stream
+  /api/automation/jobs/reminders:
+    post:
+      summary: Enqueue asynchronous payment reminder batch via BullMQ (or Node fallback)
+      responses:
+        "202":
+          description: Job queued
+  /api/automation/jobs/{jobId}:
+    get:
+      summary: Inspect queued automation job status and result
+      responses:
+        "200":
+          description: Job status
+  /api/open-banking/status:
+    get:
+      summary: Inspect Open Banking configuration (Plaid Sandbox / Setu AA)
+      responses:
+        "200":
+          description: Provider status
+  /api/open-banking/ifsc/{code}:
+    get:
+      summary: Resolve Indian bank & branch metadata via free public IFSC lookup (cached 24h)
+      responses:
+        "200":
+          description: Bank & branch details
+  /api/invoices/{id}/payment-link:
+    post:
+      summary: Create a Razorpay Payment Link for an open invoice with webhook auto-settlement metadata
+      responses:
+        "201":
+          description: Payment link details
+  /api/open-banking/consents:
+    get:
+      summary: List business-scoped Account Aggregator bank linking consents
+      responses:
+        "200":
+          description: Consents list
+    post:
+      summary: Initiate Setu Account Aggregator consent flow for live bank statement sync
+      responses:
+        "201":
+          description: Consent created with approval URL
+  /api/open-banking/plaid/link-sandbox:
+    post:
+      summary: Connect a bank account via Plaid Sandbox (`/sandbox/public_token/create` + token exchange)
+      responses:
+        "201":
+          description: Linked bank feed connection created
+  /api/open-banking/consents/{id}/sync:
+    post:
+      summary: Poll or approve Account Aggregator consent status
+      responses:
+        "200":
+          description: Updated consent status
+  /api/open-banking/consents/{id}/fetch-transactions:
+    post:
+      summary: Fetch FI bank transactions via Account Aggregator and score reconciliation matches
+      responses:
+        "200":
+          description: Synced bank transactions and reconciliation proposals
+  /api/webhooks/setu-aa:
+    post:
+      summary: Receive Setu Account Aggregator consent status webhook callbacks
+      responses:
+        "200":
+          description: Webhook processed

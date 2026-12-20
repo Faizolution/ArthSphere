@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 360" fill="none">
+  <rect width="540" height="360" rx="16" fill="#ECFDF5"/>
+  <rect x="24" y="24" width="492" height="312" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="44" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">GST Summary &amp; AI Expense Categorizer</text>
+  <text x="44" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">Output GST vs. Input Tax Credit (ITC) + automated overhead tagging</text>
+
+  <rect x="44" y="96" width="216" height="96" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="60" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748B">OUTPUT GST COLLECTED</text>
+  <text x="60" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F172A">₹1,35,000</text>
+  <text x="60" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#475569">CGST ₹67,500 · SGST ₹67,500</text>
+
+  <rect x="276" y="96" width="220" height="96" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="292" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#047857">INPUT TAX CREDIT (ITC)</text>
+  <text x="292" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#059669">-₹92,160</text>
+  <text x="292" y="172" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#065F46">Net Payable on 20th: ₹42,840</text>
+
+  <rect x="44" y="210" width="452" height="104" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="60" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">ML Expense Auto-Tagging &amp; Anomaly Guard</text>
+  <rect x="60" y="248" width="132" height="24" rx="12" fill="#DBEAFE"/>
+  <text x="74" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1D4ED8">LOGISTICS (94%)</text>
+  <rect x="202" y="248" width="132" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="220" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#166534">UTILITIES (91%)</text>
+  <rect x="344" y="248" width="136" height="24" rx="12" fill="#FEF3C7"/>
+  <text x="358" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#92400E">ANOMALY WATCH</text>
+  <text x="60" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#64748B">Exports cleanly to CSV, Excel (.xlsx), and GST-ready PDF.</text>
+</svg>

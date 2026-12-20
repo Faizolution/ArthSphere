@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 360" fill="none">
+  <rect width="540" height="360" rx="16" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="492" height="312" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="44" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Receivables, Payables &amp; GSTIN Directory</text>
+  <text x="44" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748B">Exact integer-paise line items with atomic partial payment receipts</text>
+
+  <rect x="44" y="96" width="452" height="32" rx="6" fill="#0F172A"/>
+  <text x="58" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#F8FAFC">DOCUMENT</text>
+  <text x="170" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#F8FAFC">COUNTERPARTY (GSTIN)</text>
+  <text x="358" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#F8FAFC">AMOUNT</text>
+  <text x="438" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#F8FAFC">STATUS</text>
+
+  <rect x="44" y="136" width="452" height="44" rx="6" fill="#F8FAFC"/>
+  <text x="58" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">INV-2026-101</text>
+  <text x="170" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155">Mahavir Traders</text>
+  <text x="170" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#64748B">27AAPFU0939F1ZV</text>
+  <text x="358" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">₹2,45,000</text>
+  <rect x="432" y="149" width="54" height="18" rx="9" fill="#DCFCE7"/>
+  <text x="445" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#166534">PAID</text>
+
+  <rect x="44" y="188" width="452" height="44" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="58" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">INV-2026-102</text>
+  <text x="170" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155">Kulkarni Wholesale</text>
+  <text x="170" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#64748B">29AADCK8192L1Z2</text>
+  <text x="358" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">₹1,18,000</text>
+  <rect x="432" y="201" width="54" height="18" rx="9" fill="#DBEAFE"/>
+  <text x="439" y="213" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#1D4ED8">PARTIAL</text>
+
+  <rect x="44" y="240" width="452" height="44" rx="6" fill="#F8FAFC"/>
+  <text x="58" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">BILL-2026-049</text>
+  <text x="170" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155">Shree Packaging Co</text>
+  <text x="170" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#64748B">27AABCS9012E1Z8</text>
+  <text x="358" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">₹76,700</text>
+  <rect x="432" y="253" width="54" height="18" rx="9" fill="#FEF3C7"/>
+  <text x="442" y="265" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#92400E">DUE 7D</text>
+
+  <text x="44" y="314" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#2563EB" font-weight="600">✓ Optimistic concurrency &amp; Idempotency-Key protected</text>
+</svg>

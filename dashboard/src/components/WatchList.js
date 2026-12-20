@@ -11,6 +11,7 @@ import {
   KeyboardArrowDown,
   KeyboardArrowUp,
   MoreHoriz,
+  Search,
 } from "@mui/icons-material";
 
 import { watchlist } from "../data/data";
@@ -76,6 +77,7 @@ const WatchList = () => {
   return (
     <div className="watchlist-container">
       <div className="search-container">
+        <Search className="search-icon" />
         <input
           type="text"
           name="search"
@@ -114,12 +116,12 @@ const WatchListItem = ({ stock }) => {
     <li onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
       <div className="item">
         <p className={stock.isDown ? "down" : "up"}>{stock.name}</p>
-        <div className="itemInfo">
+        <div className="itemInfo item-info">
           <span className="percent">{stock.percent}</span>
           {stock.isDown ? (
             <KeyboardArrowDown className="down" />
           ) : (
-            <KeyboardArrowUp className="down" />
+            <KeyboardArrowUp className="up" />
           )}
           <span className="price">{stock.price}</span>
         </div>
